@@ -4,8 +4,7 @@ Status: **compliant**, with one version ahead of the estate target (see the tabl
 This repository already matches the estate-wide standard, so this document records
 the verified baseline rather than a migration.
 
-The shared standard, target recipe and CI command reference live in the `stallions`
-repository at `docs/guides/Testing/xunit-v3-mtp-v2-standard.md`.
+This follows the estate-wide xUnit v3 on Microsoft Testing Platform v2 standard.
 
 ## 1. Current state
 
