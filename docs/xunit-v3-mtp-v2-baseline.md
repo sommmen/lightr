@@ -15,12 +15,12 @@ targeting `net10.0` only. Package versions are managed centrally in
 
 | Concern | Current value | Target | Verdict |
 |---|---|---|---|
-| Framework + runner | `xunit.v3.mtp-v2` **4.0.2** (`Directory.Packages.props`) | `xunit.v3.mtp-v2` 4.0.1 | ✅ (newer patch) |
+| Framework + runner | `xunit.v3.mtp-v2` **4.0.3** (`Directory.Packages.props`) | `xunit.v3.mtp-v2` 4.0.1 | ✅ (newer patch) |
 | `OutputType` | `Exe` | `Exe` | ✅ |
 | `TestingPlatformDotnetTestSupport` | `true` | `true` | ✅ |
 | VSTest remnants | none | none | ✅ |
 | CI reporting | `Microsoft.Testing.Extensions.GitHubActionsReport` **2.5.2** (`Directory.Packages.props`) | 2.4.1 (estate doc, not yet updated) | ⚠️ ahead of target |
-| HTTP stubbing | `WireMock.Net` 2.21.0 (`Directory.Packages.props`) | repository choice | ✅ |
+| HTTP stubbing | `WireMock.Net` 2.32.0 (`Directory.Packages.props`) | repository choice | ✅ |
 | Runner selection | `global.json` `test.runner` = `Microsoft.Testing.Platform` | `test.runner` block | ✅ |
 | Warnings | `TreatWarningsAsErrors` = `true` (root `Directory.Build.props`) | repository choice | ✅ |
 
@@ -33,7 +33,7 @@ None. The two items this section tracked are done:
 
 - The reporting extension is pinned to 2.5.2 in `Directory.Packages.props`, the
   only place it is versioned.
-- `global.json` at the repository root declares the SDK (`10.0.401`, `latestFeature`
+- `global.json` at the repository root declares the SDK (`10.0.404`, `latestFeature`
   roll-forward) and the test runner (`Microsoft.Testing.Platform`). CI installs
   `10.0.x`, which satisfies that pin.
 

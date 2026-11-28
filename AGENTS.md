@@ -24,12 +24,17 @@ contains a sample app under [sample/](sample) demonstrating usage.
   `https://app.lightr.nl/api/docs.json`.
 - `dotnet-tools.json` - `dotnet-openapi` and `clio`; run `dotnet tool restore`
   before building.
-- `version.json` - Nerdbank.GitVersioning configuration. The version is`n  `<major>.<minor>.<git height>`; `main` and tags named `X.Y.Z` (no `v` prefix)`n  build public versions, other refs get a `-g<sha>` prerelease suffix. Bump`n  `version` only for a new minor/major; see the README for the release steps.`n  CI needs `fetch-depth: 0`.
+- `version.json` - Nerdbank.GitVersioning configuration. The version is
+  `<major>.<minor>.<git height>`; `main` and tags named `X.Y.Z` (no `v` prefix)
+  build public versions, other refs get a `-g<sha>` prerelease suffix. Bump
+  `version` only for a new minor/major; see the README for the release steps.
+  CI needs `fetch-depth: 0`.
 - `Directory.Packages.props` - Central Package Management; package versions
   live here, not in the `.csproj` files.
 - `.github/workflows/` - `build-ci.yml` (build and test), `deploy.yml`
   (publish on release), `renovate.yml`, `pr-title-lint.yml`.
 - `docs/xunit-v3-mtp-v2-baseline.md` - test-stack notes.
+
 ## Commit conventions
 
 Use Conventional Commits for every commit message and pull request title:
@@ -39,7 +44,7 @@ Use Conventional Commits for every commit message and pull request title:
 ```
 
 - `type` — one of `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `build`,
-  `ci`, `perf`, `style`
+  `ci`, `perf`, `revert`, `style`
 - `scope` — the module, package, or area the change touches
 - `description` — a short, imperative summary of the change
 
