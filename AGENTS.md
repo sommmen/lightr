@@ -16,6 +16,9 @@ contains a sample app under [sample/](sample) demonstrating usage.
   `GenerateLightrOverlaidOpenApiDocument` in `Lightr.csproj`) before NSwag
   generates `LightrClient`. `DI/ServiceCollectionExtensions.cs` provides
   `AddLightr`; `LightrRateLimitedHandler.cs` implements rate limiting.
+- `lightr.slnx` - the solution. `Directory.Build.props` sends all build output to
+  the git-ignored `.a/` folder (`UseArtifactsOutput`); delete `.a` for a clean
+  build.
 - `sample/SampleLightrApp/` - usage sample (Generic Host), including
   `RecordedMappingSanitizer.cs`. `sample/SampleLightrApp.Tests/` - xUnit v3
   (MTP v2) tests that replay sanitised WireMock.Net mappings from
@@ -31,8 +34,11 @@ contains a sample app under [sample/](sample) demonstrating usage.
   CI needs `fetch-depth: 0`.
 - `Directory.Packages.props` - Central Package Management; package versions
   live here, not in the `.csproj` files.
-- `.github/workflows/` - `build-ci.yml` (build and test), `deploy.yml`
-  (publish on release), `renovate.yml`, `pr-title-lint.yml`.
+- `.github/workflows/` - `build-ci.yml` (build and test; the `ci` job is the
+  terminal rollup), `deploy.yml` (publish on release), `renovate.yml`,
+  `pr-title-lint.yml`.
+- `nuget.config`, `global.json`, `renovate.json`, `renovate-config.json` -
+  package sources, SDK pin and dependency-update configuration.
 - `docs/xunit-v3-mtp-v2-baseline.md` - test-stack notes.
 
 ## Commit conventions

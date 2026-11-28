@@ -446,6 +446,13 @@ FodyWeavers.xsd
 .serena/*
 !.serena/project.yml
 
+# Agent tooling: local worktrees, orchestration state and CLI scratch.
+.worktrees/
+.orchestrator/
+.copilot-cli/
+.copilot-build/
+.codex
+
 # JetBrains Rider
 *.sln.iml
 
@@ -458,3 +465,6 @@ __admin/
 # Sanitized WireMock.Net static mappings used by the offline test suite.
 !sample/SampleLightrApp.Tests/Fixtures/__admin/
 !sample/SampleLightrApp.Tests/Fixtures/__admin/**
+
+# .NET artifacts output (UseArtifactsOutput), see Directory.Build.props
+.a/

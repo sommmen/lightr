@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/build-ci.yml" />
+    <File Path=".github/workflows/deploy.yml" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/sample/">
+    <Project Path="sample/SampleLightrApp.Tests/SampleLightrApp.Tests.csproj" />
+    <Project Path="sample/SampleLightrApp/SampleLightrApp.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Lightr/Lightr/Lightr.csproj" />
+  </Folder>
+</Solution>

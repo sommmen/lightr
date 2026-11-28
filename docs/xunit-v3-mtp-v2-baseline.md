@@ -35,7 +35,7 @@ None. The two items this section tracked are done:
   only place it is versioned.
 - `global.json` at the repository root declares the SDK (`10.0.404`, `latestFeature`
   roll-forward) and the test runner (`Microsoft.Testing.Platform`). CI installs
-  `10.0.x`, which satisfies that pin.
+  the pinned SDK through `global-json-file`.
 
 The SDK pin does not change target frameworks: the library,
 `src/Lightr/Lightr/Lightr.csproj`, targets `netstandard2.1` only, and the test
@@ -44,8 +44,8 @@ project targets `net10.0`.
 ## 3. Verification
 
 ```powershell
-dotnet restore lightr.sln
-dotnet build lightr.sln --configuration Release
+dotnet restore lightr.slnx
+dotnet build lightr.slnx --configuration Release
 dotnet test --no-build --configuration Release --report-gh
 ```
 
