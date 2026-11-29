@@ -18,10 +18,12 @@ The configuration is split across two files:
 
 The workflow uses a PAT rather than the default `GITHUB_TOKEN` because, as the
 workflow comment notes, a PAT lets automerge trigger further workflow runs, such
-as the required `build` check.
+as the required `build` and `ci` checks.
 
 The workflow's own `GITHUB_TOKEN` is limited to `contents: read` and
-`security-events: read`. Nothing in the workflow needs more.
+`packages: read` (kept so the repository is ready for a private feed). Nothing in
+the workflow needs more. The token is passed to the action as `token:` and the
+workflow has no `GITHUB_TOKEN` fallback, so a missing `RENOVATE_TOKEN` fails the run.
 
 ### HostRules
 
@@ -72,9 +74,8 @@ cancelling it could drop the rebase that was wanted. Runs queue instead.
 
 ## Automerge rules
 
-Automerge is decided entirely by `packageRules` in `renovate.json`. Most rules
-carry a `description` giving their reason; the Renovate action rule does not. The
-current rules:
+Automerge is decided entirely by `packageRules` in `renovate.json`. Every rule
+carries a `description` giving its reason. The current rules:
 
 | Rule | Automerges |
 |---|---|
@@ -82,13 +83,16 @@ current rules:
 | Test infrastructure: `xunit*`, `Microsoft.NET.Test.*`, `Microsoft.Testing.*`, `NSubstitute*`, `AutoFixture*`, `coverlet*` | All update types, including majors |
 | Build-time SDKs: `DotNet.ReproducibleBuilds*`, `Microsoft.SourceLink.*` | All update types |
 | `WireMock.Net*` (sample app and tests only) | Minor and patch only |
+| Generators: `NSwag.*`, `BinkyLabs.OpenApi.Overlays*` | Minor and patch only |
+| .NET servicing: `Microsoft.Extensions.*`, `System.Threading.RateLimiting`, `Microsoft.dotnet-openapi` | Minor and patch only |
+| `dotnet-sdk` (`global.json`) | Minor and patch only |
 
 Two exclusions are deliberate:
 
 - **`Nerdbank.GitVersioning`** is not automerged, because it determines
   published version numbers.
-- **Shipped runtime dependencies** (for example `Microsoft.Extensions.Http` and
-  `Newtonsoft.Json`) match no automerge rule, so they need a human to merge.
+- **Other shipped runtime dependencies** (for example `Newtonsoft.Json`) match no
+  automerge rule, so they need a human to merge.
 
 All updates also wait seven days (`minimumReleaseAge: "7 days"`) before a PR is
 opened.

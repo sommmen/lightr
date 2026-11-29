@@ -27,8 +27,9 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10.0.x
+        global-json-file: global.json
     - name: Restore local tools
+      if: hashFiles('dotnet-tools.json', '.config/dotnet-tools.json') != ''
       run: dotnet tool restore
     - name: Restore dependencies
       run: dotnet restore
@@ -36,4 +37,21 @@ jobs:
       run: dotnet build --no-restore --configuration Release
     - name: Test
       run: dotnet test --no-build --no-restore --configuration Release --verbosity normal --report-gh
+
+  # Terminal rollup. The ruleset still requires `build`; once it requires `ci`, drop the `build` job name in a follow-up.
+  ci:
+    name: ci
+    needs: [build]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report CI result
+        run: |
+          if [[ "${{ needs.build.result }}" != "success" && "${{ needs.build.result }}" != "skipped" ]]; then
+            echo "CI checks failed"
+            exit 1
+          fi
+          echo "All required CI checks passed."
+
 
