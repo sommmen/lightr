@@ -11,19 +11,25 @@ The configuration is split across two files:
   (`config:recommended`, `:semanticCommits`), the release-age gate, and the
   `packageRules` that decide what automerges.
 
-## Secrets
+## Authentication
 
-- `RENOVATE_TOKEN`: a personal access token stored as a repository secret. The
-  workflow passes it to the action as the Renovate token.
+Renovate authenticates as the `sommmen-renovate` GitHub App, installed on this
+repository. The workflow mints a short-lived installation token with
+`actions/create-github-app-token` and passes it to the action as `token:`. Two
+repository settings feed that step:
 
-The workflow uses a PAT rather than the default `GITHUB_TOKEN` because, as the
-workflow comment notes, a PAT lets automerge trigger further workflow runs, such
-as the required `build` and `ci` checks.
+- `RENOVATE_APP_CLIENT_ID`: an Actions **variable** holding the App's client ID.
+- `RENOVATE_APP_PRIVATE_KEY`: an Actions **secret** holding the App's private key.
+
+An App token (not the default `GITHUB_TOKEN`) lets automerge trigger further
+workflow runs, such as the required `build` and `ci` checks.
+`ignorePrAuthor: true` in [renovate-config.json](../../renovate-config.json) lets
+the App adopt open Renovate PRs that were created by a different user.
 
 The workflow's own `GITHUB_TOKEN` is limited to `contents: read` and
 `packages: read` (kept so the repository is ready for a private feed). Nothing in
-the workflow needs more. The token is passed to the action as `token:` and the
-workflow has no `GITHUB_TOKEN` fallback, so a missing `RENOVATE_TOKEN` fails the run.
+the workflow needs more. A missing variable or secret fails the token step, and
+so the run.
 
 ### HostRules
 
@@ -107,9 +113,7 @@ merges through the API once the checks are green.
 
 ### Run fails before any PR is opened
 
-The log shows a `401` or `403` from the GitHub API: check that `RENOVATE_TOKEN`
-is set, has not expired, and has access to `sommmen/lightr`. Rotate the PAT
-and update the secret if needed.
+
 
 ### Dependency PRs are not rebased after a merge
 
