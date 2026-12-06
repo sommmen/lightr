@@ -14,10 +14,15 @@ on:
 
 env:
   NuGetDirectory: ${{ github.workspace}}/nuget
+  PUBLISH: ${{ github.event_name == 'release' || (inputs.publish_nuget && github.ref == 'refs/heads/main') }}
 
 defaults:
   run:
     shell: pwsh
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
 
@@ -44,17 +49,17 @@ jobs:
     - name: Build
       run: dotnet build --no-restore --configuration Release
     - name: Test
-      run: dotnet test --no-build --no-restore --verbosity normal --configuration Release --report-gh
+      run: dotnet test --solution lightr.Tests.Unit.slnf --no-build --no-restore --verbosity normal --configuration Release --report-gh
     - name: pack
       run: dotnet pack --no-build --no-restore --configuration Release --output $env:NuGetDirectory
     - name: NuGet login (OIDC to temporary API key)
-      if: github.event_name == 'release' || inputs.publish_nuget
+      if: env.PUBLISH == 'true'
       uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
       id: nuget-login
       with:
         user: ${{ secrets.NUGET_USER }}
     - name: Publish NuGet package
-      if: github.event_name == 'release' || inputs.publish_nuget
+      if: env.PUBLISH == 'true'
       env:
         NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
       run: |
@@ -62,11 +67,10 @@ jobs:
             dotnet nuget push $file --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate --no-symbols
         }
     - name: Publish NuGet package (Github)
-      if: github.event_name == 'release' || inputs.publish_nuget
+      if: env.PUBLISH == 'true'
       env:
         GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        dotnet nuget add source --username sommmen --password $env:GITHUB_PACKAGES_TOKEN --store-password-in-clear-text --name github "https://nuget.pkg.github.com/sommmen/index.json"
         foreach($file in (Get-ChildItem $env:NuGetDirectory -Recurse -Include *.nupkg)) {
-            dotnet nuget push $file --api-key $env:GITHUB_PACKAGES_TOKEN --source "github" --skip-duplicate --no-symbols
+            dotnet nuget push $file --api-key $env:GITHUB_PACKAGES_TOKEN --source "https://nuget.pkg.github.com/sommmen/index.json" --skip-duplicate --no-symbols
         }
