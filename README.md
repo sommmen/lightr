@@ -1,37 +1,42 @@
 # lightr
 
- [![.NET](https://img.shields.io/nuget/v/Lightr?link=https%3A%2F%2Fwww.nuget.org%2Fpackages%2FLightr)](https://www.nuget.org/packages/Lightr)
- [![.NET](https://github.com/sommmen/lightr/actions/workflows/build-ci.yml/badge.svg)](https://github.com/sommmen/lightr/actions/workflows/build-ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/Lightr)](https://www.nuget.org/packages/Lightr)
+[![CI](https://github.com/sommmen/lightr/actions/workflows/build-ci.yml/badge.svg)](https://github.com/sommmen/lightr/actions/workflows/build-ci.yml)
 
-C# api for https://lightr.nl/ a SAAS to send handwritten cards via an API.
+C# client for the [Lightr](https://lightr.nl/) API, a SAAS that sends handwritten cards.
 
-# Getting started
+The client is generated from Lightr's OpenAPI document, so it follows the upstream API. It registers through `IHttpClientFactory` with one call and ships a rate limiter that keeps requests inside Lightr's 120 requests per minute.
+
+**Status:** stable `1.x` NuGet package; the version is computed from `version.json` (currently the `1.7` line).
+
+## Quickstart
 
 Install the package:
-``` powershell
+
+```powershell
 dotnet add package Lightr
 ```
 
-Then simply add the `ILightrClient` to your DI using:
+Register `ILightrClient` with your API key:
 
-``` csharp
+```csharp
 services.AddLightr("my-token");
 ```
 
-Or:
+Or read the key from configuration at resolve time:
 
-``` csharp
+```csharp
 services
     .AddLightr((provider, options) =>
     {
-        var token = provider.GetRequiredService<ILightrSettings>().ApiKey;
+        var token = provider.GetRequiredService<IConfiguration>()["ApiKey"]!;
         options.UseToken(token);
     });
 ```
 
-Then use this service;
+Then inject the client:
 
-``` csharp
+```csharp
 public class MyAwesomeApp
 {
     private readonly ILightrClient _lightrClient;
@@ -48,9 +53,15 @@ public class MyAwesomeApp
 }
 ```
 
-For more information check the [sample](https://github.com/sommmen/lightr/tree/main/sample).
+[Samples](samples/README.md) cover the account lookup, creating an order with receivers, and the rate limiter.
 
-# Rate Limits
+## Requirements
+
+- A Lightr API key, created at https://app.lightr.nl/dashboard/api-tokens.
+- A project targeting .NET Standard 2.1 or later (the library targets `netstandard2.1`).
+- To build the repository: the .NET 10 SDK pinned in [global.json](global.json).
+
+## Rate limits
 
 A `LightrRateLimitedHandler` is added by default which handles the rate limits of the API.
 One sliding-window limiter is shared per registration (so it survives `IHttpClientFactory` handler rotation) and
@@ -67,29 +78,23 @@ services.Configure<LightrRateLimitOptions>(o =>
 });
 ```
 
-# Development
+## Limitations
 
-The library is generated from the upstream OpenAPI document and requires the .NET 10 SDK. Restore the repository-local tools before building:
-
-```powershell
-dotnet tool restore
-dotnet build
-```
-
-To refresh the checked-in OpenAPI document, run:
-
-```powershell
-.\scripts\Refresh-OpenApi.ps1
-dotnet build
-```
-
-The build automatically applies `schema-corrections.overlay.yaml` before NSwag generates the client. The overlay corrects known upstream schema defects, so no manual post-processing of the downloaded document is needed.
-
-Dependency updates are handled by a self-hosted Renovate workflow; see [docs/Renovate/Renovate.md](docs/Renovate/Renovate.md) for its triggers, automerge rules and troubleshooting.
-
+- The client is generated from the upstream OpenAPI document and mirrors its names, so some method names are generic (for example `PresetsGETAsync`). Known upstream schema defects are corrected by an overlay at build time.
+- Rate limiting is per service registration, not shared across processes.
 
 ## Versioning and releasing
 
 Versions are computed by [Nerdbank.GitVersioning](https://github.com/dotnet/Nerdbank.GitVersioning) from `version.json`: `<major>.<minor>` comes from the file and the patch is the git height since that value last changed. Builds from `main` and from tags named `X.Y.Z` (no `v` prefix) are public versions; every other ref gets a `-g<sha>` prerelease suffix. CI and the deploy workflow therefore check out the full history (`fetch-depth: 0`).
 
 To release, publish a GitHub release on a tag that matches the version `nbgv get-version -v NuGetPackageVersion` prints for the commit on `main` (for example `1.7.1`). The `deploy` workflow builds that tag and pushes the package to nuget.org and GitHub Packages. To start a new minor or major line, bump `version` in `version.json`.
+
+## Where next
+
+- [Development guide](DEVELOPMENT.md): build, test, refresh the OpenAPI document and contribute.
+- [Samples](samples/README.md): runnable examples.
+- [Renovate](docs/Renovate/Renovate.md): how dependency updates are triggered and automerged.
+
+## License
+
+[MIT](LICENSE).

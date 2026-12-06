@@ -5,7 +5,7 @@
 lightr is a C# API client for [Lightr](https://lightr.nl/), a SAAS that sends
 handwritten cards via an API. The client library is generated from the
 upstream OpenAPI document and targets the .NET 10 SDK. The repository also
-contains a sample app under [sample/](sample) demonstrating usage.
+contains a sample app under [samples/](samples) demonstrating usage.
 
 ## Project structure
 
@@ -19,8 +19,8 @@ contains a sample app under [sample/](sample) demonstrating usage.
 - `lightr.slnx` - the solution. `Directory.Build.props` sends all build output to
   the git-ignored `.a/` folder (`UseArtifactsOutput`); delete `.a` for a clean
   build.
-- `sample/SampleLightrApp/` - usage sample (Generic Host), including
-  `RecordedMappingSanitizer.cs`. `sample/SampleLightrApp.Tests/` - xUnit v3
+- `samples/SampleLightrApp/` - usage sample (a command dispatcher: `me`, `order`, `rate-limit`; see `samples/README.md`), including
+  `RecordedMappingSanitizer.cs`. `samples/SampleLightrApp.Tests/` - xUnit v3
   (MTP v2) tests that replay sanitised WireMock.Net mappings from
   `Fixtures/__admin/`.
 - `scripts/Refresh-OpenApi.ps1` - refreshes `docs.json` from
@@ -39,7 +39,12 @@ contains a sample app under [sample/](sample) demonstrating usage.
   `pr-title-lint.yml`.
 - `nuget.config`, `global.json`, `renovate.json`, `renovate-config.json` -
   package sources, SDK pin and dependency-update configuration.
+- `lightr.Tests.Unit.slnf` - the test project and what it needs; CI runs it.
 - `docs/xunit-v3-mtp-v2-baseline.md` - test-stack notes.
+
+## Review threads
+
+Resolve a review thread only after replying with the commit that fixed it or the reason it was declined.
 
 ## Commit conventions
 

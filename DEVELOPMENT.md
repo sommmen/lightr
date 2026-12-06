@@ -1,8 +1,7 @@
 # Development
 
 How to set up, run and contribute to lightr. Work to be done is tracked in this
-repository's GitHub issues; the open items listed under [Todo](#todo) predate
-that and should move there.
+repository's GitHub issues.
 
 ## Prerequisites
 
@@ -22,7 +21,7 @@ dotnet restore
 
 ```powershell
 dotnet build --no-restore -c Release
-dotnet test --no-build -c Release
+dotnet test --solution lightr.Tests.Unit.slnf --no-build -c Release
 ```
 
 Build output goes to the git-ignored `.a/` folder (`UseArtifactsOutput` in
@@ -30,12 +29,30 @@ Build output goes to the git-ignored `.a/` folder (`UseArtifactsOutput` in
 `.a/obj/<Project>/<config>`, with the configuration in lower case. Delete `.a`
 for a clean build. The solution is [lightr.slnx](lightr.slnx).
 
-To refresh the checked-in OpenAPI document, see the README.
+`lightr.Tests.Unit.slnf` selects the test project and the projects it needs; CI runs it the same way. The tests
+replay recorded WireMock.Net mappings, so they count as unit tests.
+
+## OpenAPI document
+
+The library is generated from the upstream OpenAPI document, which is checked in as
+`src/Lightr/Lightr/OpenAPIs/docs.json`. To refresh it:
+
+```powershell
+.\scripts\Refresh-OpenApi.ps1
+dotnet build
+```
+
+The build applies `schema-corrections.overlay.yaml` before NSwag generates the client. The overlay corrects known
+upstream schema defects, so the downloaded document needs no manual post-processing.
+
+## Samples
+
+See [samples/README.md](samples/README.md) for the runnable samples and the commands that need an API key.
 
 ## Environment
 
-The sample app reads an `ApiKey` from user secrets
-(`dotnet user-secrets set "ApiKey" "..."`); the tests replay recorded mappings
+The sample app's `me` and `order` commands read an `ApiKey` from user secrets
+(`dotnet user-secrets set "ApiKey" "..." --project samples/SampleLightrApp`); the tests replay recorded mappings
 and need no credentials.
 
 ## Contributing
@@ -44,14 +61,5 @@ Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for
 every commit message and pull request title. Open an issue before starting
 substantial work.
 
-## Todo
-
-- [ ] Rename the CI job to `ci` (and update the README badge if the workflow
-  file is renamed) after the `main-rs` ruleset requires `ci` instead of
-  `build`; update the `renovate.json` rule descriptions that mention the
-  required `build` check in the same change.
-- [ ] Decide whether to enable `TreatWarningsAsErrors`, including how to handle
-  the transitive `NU1902` advisory (`Microsoft.AspNetCore.WebUtilities` via
-  WireMock.Net in the sample projects).
-- [ ] Refresh [docs/xunit-v3-mtp-v2-baseline.md](docs/xunit-v3-mtp-v2-baseline.md);
-  it still lists older xunit/GitHubActionsReport versions and no `global.json`.
+Resolve a review thread only after replying with the commit that fixed it or the reason it was declined; the `ci`
+check fails while a thread on the current diff is unresolved.

@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "lightr.slnx",
+    "projects": [
+      "samples/SampleLightrApp.Tests/SampleLightrApp.Tests.csproj",
+      "src/Lightr/Lightr/Lightr.csproj"
+    ]
+  }
+}
