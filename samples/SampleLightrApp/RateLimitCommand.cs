@@ -10,6 +10,8 @@ namespace SampleLightrApp;
 
 internal static class RateLimitCommand
 {
+    private static readonly HttpClient WarmupClient = new();
+
     public static async Task<int> RunAsync(string[] options)
     {
         var (permits, requests) = Parse(options);
@@ -22,10 +24,7 @@ internal static class RateLimitCommand
                 .WithBody("""{"data":[]}"""));
 
         // The first request to a fresh WireMock server pays JIT costs; keep that out of the timings.
-        using (var warmup = new HttpClient())
-        {
-            await warmup.GetAsync(stub.Url + "/api/v1/fonts");
-        }
+        await WarmupClient.GetAsync(stub.Url + "/api/v1/fonts");
 
         var builder = Host.CreateApplicationBuilder();
         builder.Logging.SetMinimumLevel(LogLevel.Warning);
