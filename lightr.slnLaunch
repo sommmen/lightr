@@ -3,7 +3,7 @@
     "Name": "Sample",
     "Projects": [
       {
-        "Path": "sample\\SampleLightrApp\\SampleLightrApp.csproj",
+        "Path": "samples\\SampleLightrApp\\SampleLightrApp.csproj",
         "Action": "Start"
       }
     ]

@@ -11,6 +11,7 @@
   "prHourlyLimit": 0,
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
   "labels": [
     "deps"
   ],
@@ -23,7 +24,7 @@
       "automerge": true
     },
     {
-      "description": "Test-only infrastructure ships nothing to production, so a bad version can only turn the required 'build' check red, which already blocks the merge. That makes these self-policing, so all update types automerge including majors.",
+      "description": "Test-only infrastructure ships nothing to production, so a bad version can only turn the required 'ci' check red, which already blocks the merge. That makes these self-policing, so all update types automerge including majors.",
       "matchManagers": [
         "nuget"
       ],
@@ -49,7 +50,7 @@
       "automerge": true
     },
     {
-      "description": "WireMock.Net is referenced only by the sample app and its tests, never by the shipped Lightr libraries, so a breaking change surfaces as a red 'build' check. Capped at minor/patch because this repo has very little behavioural test coverage, so the gate is closer to a compile check than a behavioural one.",
+      "description": "WireMock.Net is referenced only by the sample app and its tests, never by the shipped Lightr libraries, so a breaking change surfaces as a red 'ci' check. Capped at minor/patch because this repo has very little behavioural test coverage, so the gate is closer to a compile check than a behavioural one.",
       "matchManagers": [
         "nuget"
       ],
@@ -63,7 +64,7 @@
       ]
     },
     {
-      "description": "Build-time generators for LightrClient: NSwag generates it and clio applies the OpenAPI overlay with --strict, so a bad version fails the required 'build' check. Capped at minor/patch because NSwag output is the shipped public API and a major can reshape it without breaking the build.",
+      "description": "Build-time generators for LightrClient: NSwag generates it and clio applies the OpenAPI overlay with --strict, so a bad version fails the required 'ci' check. Capped at minor/patch because NSwag output is the shipped public API and a major can reshape it without breaking the build.",
       "matchManagers": [
         "nuget"
       ],
@@ -94,7 +95,7 @@
       ]
     },
     {
-      "description": "SDK servicing pin in global.json: a patch or minor SDK that breaks the build or tests fails the required 'build' check. A major SDK stays a manual review.",
+      "description": "SDK servicing pin in global.json: a patch or minor SDK that breaks the build or tests fails the required 'ci' check. A major SDK stays a manual review.",
       "matchManagers": [
         "nuget"
       ],

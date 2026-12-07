@@ -22,7 +22,7 @@ repository settings feed that step:
 - `RENOVATE_APP_PRIVATE_KEY`: an Actions **secret** holding the App's private key.
 
 An App token (not the default `GITHUB_TOKEN`) lets automerge trigger further
-workflow runs, such as the required `build` and `ci` checks.
+workflow runs, such as the required `ci` check.
 `ignorePrAuthor: true` in [renovate-config.json](../../renovate-config.json) lets
 the App adopt open Renovate PRs that were created by a different user.
 

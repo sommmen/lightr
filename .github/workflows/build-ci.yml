@@ -19,11 +19,13 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
+        persist-credentials: false
     - name: Setup .NET
       uses: actions/setup-dotnet@v6
       with:
@@ -36,22 +38,30 @@ jobs:
     - name: Build
       run: dotnet build --no-restore --configuration Release
     - name: Test
-      run: dotnet test --no-build --no-restore --configuration Release --verbosity normal --report-gh
+      run: dotnet test --solution lightr.Tests.Unit.slnf --no-build --no-restore --configuration Release --verbosity normal --report-gh
 
-  # Terminal rollup. The ruleset still requires `build`; once it requires `ci`, drop the `build` job name in a follow-up.
+  # Fails while a review thread is unresolved (pull requests only); never a required check of its own.
+  review-threads:
+    name: review-threads
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/ci-review-threads.yml
+
+  # Terminal rollup and the ruleset's required check. A skipped review-threads (push, merge_group) passes.
   ci:
     name: ci
-    needs: [build]
+    needs: [build, review-threads]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Report CI result
         run: |
-          if [[ "${{ needs.build.result }}" != "success" && "${{ needs.build.result }}" != "skipped" ]]; then
+          if [[ "${{ needs.build.result }}" != "success" ]] || \
+             [[ "${{ needs.review-threads.result }}" != "success" && "${{ needs.review-threads.result }}" != "skipped" ]]; then
             echo "CI checks failed"
             exit 1
           fi
           echo "All required CI checks passed."
-
-
