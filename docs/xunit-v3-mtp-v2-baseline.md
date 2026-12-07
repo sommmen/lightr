@@ -19,12 +19,14 @@ targeting `net10.0` only. Package versions are managed centrally in
 | `TestingPlatformDotnetTestSupport` | `true` | `true` | ✅ |
 | VSTest remnants | none | none | ✅ |
 | CI reporting | `Microsoft.Testing.Extensions.GitHubActionsReport` **2.5.2** (`Directory.Packages.props`) | 2.4.1 (estate doc, not yet updated) | ⚠️ ahead of target |
-| HTTP stubbing | `WireMock.Net` 2.32.0 (`Directory.Packages.props`) | repository choice | ✅ |
+| HTTP stubbing | `WireMock.Net` 2.35.0 (`Directory.Packages.props`) | repository choice | ✅ |
 | Runner selection | `global.json` `test.runner` = `Microsoft.Testing.Platform` | `test.runner` block | ✅ |
 | Warnings | `TreatWarningsAsErrors` = `true` (root `Directory.Build.props`) | repository choice | ✅ |
 
 CI already uses the MTP reporting flag: both `.github/workflows/build-ci.yml` and
-`.github/workflows/deploy.yml` run `dotnet test ... --report-gh`.
+`.github/workflows/deploy.yml` run `dotnet test --solution lightr.Tests.Unit.slnf ... --report-gh`.
+The `lightr.Tests.Unit.slnf` solution filter selects the test project and the library
+it references.
 
 ## 2. Remaining work
 
@@ -43,10 +45,12 @@ project targets `net10.0`.
 ## 3. Verification
 
 ```powershell
-dotnet restore lightr.slnx
-dotnet build lightr.slnx --configuration Release
-dotnet test --no-build --configuration Release --report-gh
+dotnet tool restore
+dotnet restore
+dotnet build --no-restore --configuration Release
+dotnet test --solution lightr.Tests.Unit.slnf --no-build --no-restore --configuration Release --report-gh
 ```
 
-Record the test count before and after; it must not change. Both steps in this
-document are packaging-only and must not alter the number of tests discovered.
+These are the steps of the `build` job in `.github/workflows/build-ci.yml`. Record the
+test count before and after a change to this stack; a packaging-only change must not
+alter the number of tests discovered.
