@@ -3,7 +3,7 @@
 name: ci-review-threads
 
 # Fails while the pull request has an unresolved review thread that is still anchored to the
-# current diff. Called by ci.yml, whose `ci` rollup needs it. Resolving a thread raises no
+# current diff. Called by build-ci.yml, whose `ci` rollup needs it. Resolving a thread raises no
 # workflow event, so review-threads-rerun.yml re-runs this job after a review or comment.
 on:
   workflow_call:

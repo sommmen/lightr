@@ -158,8 +158,15 @@ internal static class OrderCommand
                     }
                     else
                     {
-                        await client.OrdersDELETEAsync(id);
-                        Console.WriteLine($"Deleted order {id}.");
+                        try
+                        {
+                            await client.OrdersDELETEAsync(id);
+                            Console.WriteLine($"Deleted order {id}.");
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.Error.WriteLine($"Could not delete order {id}; delete it manually in the Lightr dashboard: {ex.Message}");
+                        }
                     }
                 }
             }
