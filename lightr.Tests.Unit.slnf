@@ -2,7 +2,7 @@
   "solution": {
     "path": "lightr.slnx",
     "projects": [
-      "samples/SampleLightrApp.Tests/SampleLightrApp.Tests.csproj",
+      "samples/SampleLightrApp.Tests.Unit/SampleLightrApp.Tests.Unit.csproj",
       "src/Lightr/Lightr/Lightr.csproj"
     ]
   }

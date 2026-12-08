@@ -45,6 +45,9 @@ dotnet build
 The build applies `schema-corrections.overlay.yaml` before NSwag generates the client. The overlay corrects known
 upstream schema defects, so the downloaded document needs no manual post-processing.
 
+`scripts/Refresh-OpenApi.ps1` is the repository's only PowerShell script and a thin wrapper around `dotnet-openapi`, so it has no
+Pester suite, PSScriptAnalyzer settings or CI job. Add them when the script grows logic of its own.
+
 ## Samples
 
 See [samples/README.md](samples/README.md) for the runnable samples and the commands that need an API key.

@@ -33,7 +33,7 @@ one command's usage.
 | `SampleLightrApp` | `order` | Creating an order with receivers, then deleting it; records sanitised WireMock.Net mappings under `__admin/mappings` | API key |
 | `SampleLightrApp` | `rate-limit` | `LightrRateLimitOptions` delaying requests against a local stub | Nothing |
 
-`SampleLightrApp.Tests` replays the mappings in `SampleLightrApp.Tests/Fixtures/__admin`; see [DEVELOPMENT.md](../DEVELOPMENT.md).
+`SampleLightrApp.Tests.Unit` replays the mappings in `SampleLightrApp.Tests.Unit/Fixtures/__admin`; see [DEVELOPMENT.md](../DEVELOPMENT.md).
 
 ## Where next
 

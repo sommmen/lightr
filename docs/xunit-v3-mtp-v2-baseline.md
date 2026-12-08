@@ -8,7 +8,7 @@ This follows the estate-wide xUnit v3 on Microsoft Testing Platform v2 standard.
 
 ## 1. Current state
 
-Single test project: `samples/SampleLightrApp.Tests/SampleLightrApp.Tests.csproj`,
+Single test project: `samples/SampleLightrApp.Tests.Unit/SampleLightrApp.Tests.Unit.csproj`,
 targeting `net10.0` only. Package versions are managed centrally in
 `Directory.Packages.props`, so the test project carries no version numbers.
 

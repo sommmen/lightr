@@ -20,7 +20,7 @@ contains a sample app under [samples/](samples) demonstrating usage.
   the git-ignored `.a/` folder (`UseArtifactsOutput`); delete `.a` for a clean
   build.
 - `samples/SampleLightrApp/` - usage sample (a command dispatcher: `me`, `order`, `rate-limit`; see `samples/README.md`), including
-  `RecordedMappingSanitizer.cs`. `samples/SampleLightrApp.Tests/` - xUnit v3
+  `RecordedMappingSanitizer.cs`. `samples/SampleLightrApp.Tests.Unit/` - xUnit v3
   (MTP v2) tests that replay sanitised WireMock.Net mappings from
   `Fixtures/__admin/`.
 - `scripts/Refresh-OpenApi.ps1` - refreshes `docs.json` from
