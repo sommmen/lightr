@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "areas": [
+    {
+      "name": "core",
+      "description": "Lightr C# client library: generated OpenAPI client, DI registration, rate limiting",
+      "paths": ["src/Lightr/Lightr/**"],
+      "themes": ["generated from upstream OpenAPI", "rate-limited to 120 requests per minute"]
+    },
+    {
+      "name": "sample",
+      "description": "Sample command-dispatcher app and its replay-based unit tests",
+      "paths": ["samples/**"],
+      "themes": ["demonstrates usage", "tests replay sanitised recorded mappings"]
+    }
+  ]
+}
