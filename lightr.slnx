@@ -5,7 +5,7 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/samples/">
-    <Project Path="samples/SampleLightrApp.Tests/SampleLightrApp.Tests.csproj" />
+    <Project Path="samples/SampleLightrApp.Tests.Unit/SampleLightrApp.Tests.Unit.csproj" />
     <Project Path="samples/SampleLightrApp/SampleLightrApp.csproj" />
   </Folder>
   <Folder Name="/src/">

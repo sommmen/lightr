@@ -463,8 +463,8 @@ FodyWeavers.xsd
 __admin/
 
 # Sanitized WireMock.Net static mappings used by the offline test suite.
-!samples/SampleLightrApp.Tests/Fixtures/__admin/
-!samples/SampleLightrApp.Tests/Fixtures/__admin/**
+!samples/SampleLightrApp.Tests.Unit/Fixtures/__admin/
+!samples/SampleLightrApp.Tests.Unit/Fixtures/__admin/**
 
 # .NET artifacts output (UseArtifactsOutput), see Directory.Build.props
 .a/
