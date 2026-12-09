@@ -1,7 +1,7 @@
 # Lightr intent
 
 - **Scope:** sommmen/lightr
-- **Inherits:** [organization](https://github.com/sommmen/stallions/blob/main/intent/organization/INTENT.md)@a2d06de3
+- **Inherits:** [organization](https://github.com/sommmen/stallions/blob/main/intent/organization/INTENT.md)@bb77c33f
 - **Status:** active
 
 Strategic intent for this repository. The organization intent applies unless an entry
@@ -48,7 +48,6 @@ The published library keeps targeting .NET Standard 2.1 so it stays usable from 
 - **Type:** constraint
 - **Strength:** SHOULD
 - **Rationale:** Consumers range across .NET versions and a stable package should not force them to move.
-- **Status:** proposed
 
 <!-- intent:obligations:begin -->
 ## Obligations
