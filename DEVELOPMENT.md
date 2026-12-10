@@ -48,6 +48,15 @@ upstream schema defects, so the downloaded document needs no manual post-process
 `scripts/Refresh-OpenApi.ps1` is the repository's only PowerShell script and a thin wrapper around `dotnet-openapi`, so it has no
 Pester suite, PSScriptAnalyzer settings or CI job. Add them when the script grows logic of its own.
 
+## Generated client
+
+`LightrClient` is generated with NSwag from the OpenAPI document after `clio` applies the overlay. This is a deliberate
+exception to the shared baseline's preference for Kiota. A Kiota client renames the public surface (for example
+`PresetsGETAsync`) and changes the request model, which is a breaking change for every consumer of the NuGet package.
+`LTR-COMPAT` commits to a stable `1.x` line, and `LTR-GEN` accepts the generated, upstream-mirroring names as the price of
+low maintenance. Migrating to Kiota needs a planned major version bump in [version.json](version.json) and a
+compatibility story for existing consumers; no consumer need for it is on record.
+
 ## Samples
 
 See [samples/README.md](samples/README.md) for the runnable samples and the commands that need an API key.

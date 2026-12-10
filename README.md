@@ -80,7 +80,7 @@ services.Configure<LightrRateLimitOptions>(o =>
 
 ## Limitations
 
-- The client is generated from the upstream OpenAPI document and mirrors its names, so some method names are generic (for example `PresetsGETAsync`). Known upstream schema defects are corrected by an overlay at build time.
+- The client is generated from the upstream OpenAPI document and mirrors its names, so some method names are generic (for example `PresetsGETAsync`). Known upstream schema defects are corrected by an overlay at build time. The client is generated with NSwag rather than Kiota on purpose; see [Generated client](DEVELOPMENT.md#generated-client).
 - Rate limiting is per service registration, not shared across processes.
 
 ## Versioning and releasing
