@@ -21,7 +21,7 @@
     <PackageVersion Include="System.Runtime.Serialization.Primitives" Version="4.3.0" />
     <PackageVersion Include="System.Threading.RateLimiting" Version="10.0.15" />
     <PackageVersion Include="WireMock.Net" Version="2.35.0" />
-    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.3" />
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.4" />
   </ItemGroup>
 
 </Project>
