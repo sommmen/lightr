@@ -11,4 +11,8 @@
     <ArtifactsPath>$(MSBuildThisFileDirectory).a</ArtifactsPath>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(CI)' == 'true' Or '$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
 </Project>

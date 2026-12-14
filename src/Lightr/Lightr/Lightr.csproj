@@ -16,11 +16,7 @@
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 
 		<PackageIcon>nuget-icon-lightr.png</PackageIcon>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-	</PropertyGroup>
-
-	<PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
-		<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+		<PackageLicenseFile>OSMFEULA.txt</PackageLicenseFile>
 	</PropertyGroup>
 
 	<PropertyGroup>
@@ -33,6 +29,14 @@
 
 	<ItemGroup>
 		<None Include="..\..\..\img\nuget-icon-lightr.png">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\..\..\LICENSE">
+			<Pack>True</Pack>
+			<PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\..\..\OSMFEULA.txt">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
