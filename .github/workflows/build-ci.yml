@@ -1,4 +1,4 @@
-name: .NET
+name: ci
 
 on:
   push:
@@ -11,8 +11,9 @@ on:
 permissions:
   contents: read
 
+# Only pull requests share a group; run_id gives every other event its own, so no push's CI is replaced.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

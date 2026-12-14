@@ -97,4 +97,4 @@ To release, publish a GitHub release on a tag that matches the version `nbgv get
 
 ## License
 
-[MIT](LICENSE).
+The source is licensed under [Apache-2.0](LICENSE). The official binaries, including the NuGet package, are covered by the Open Source Maintenance Fee EULA in [OSMFEULA.txt](OSMFEULA.txt).
