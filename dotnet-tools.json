@@ -10,7 +10,7 @@
       "rollForward": false
     },
     "binkylabs.openapi.overlays.tool": {
-      "version": "3.0.0",
+      "version": "3.0.1",
       "commands": [
         "clio"
       ],
